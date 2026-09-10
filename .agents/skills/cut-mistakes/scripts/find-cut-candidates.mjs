@@ -35,7 +35,10 @@ for (let i = 0; i < args.length; i++) {
   else if (!transcriptArg) transcriptArg = args[i];
 }
 const transcriptPath = resolve(transcriptArg);
-const transcript = JSON.parse(readFileSync(transcriptPath, "utf8"));
+const rawTranscript = JSON.parse(readFileSync(transcriptPath, "utf8"));
+// `hyperframes transcribe` (local whisper.cpp, our ADS default) writes a bare
+// word array, not the ElevenLabs `{ words: [...] }` envelope — accept both.
+const transcript = Array.isArray(rawTranscript) ? { words: rawTranscript } : rawTranscript;
 if (!Array.isArray(transcript.words)) { console.error("transcript has no words[]"); exit(1); }
 
 function cleanToken(text) {

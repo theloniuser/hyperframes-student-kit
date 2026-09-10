@@ -26,10 +26,12 @@ this test. Treat the answer as editorial judgment until audience data exists.
    and video-storytelling skills before composition work. Use the user's brief
    over aesthetic defaults. Keep all artifacts in `video-projects/<slug>/`.
 2. Probe the supplied source and reference: duration, dimensions, frame rate,
-   audio, and existing transcript identity. Preserve originals. Transcribe with
-   the student's chosen provider; ElevenLabs Scribe is Nate's default. Read
-   `docs/TOOLS-AND-API-KEYS.md` for Whisper alternatives, word-timestamp
-   normalization, credentials, and service costs. Never substitute an older take.
+   audio, and existing transcript identity. Preserve originals. ADS default
+   (overrides Nate's ElevenLabs default): `npx hyperframes transcribe <source>`
+   — local whisper.cpp, no API key. Only use ElevenLabs if the user explicitly
+   asks for it on this job. Read `docs/TOOLS-AND-API-KEYS.md` for other
+   alternatives, word-timestamp normalization, and service costs. Never
+   substitute an older take.
 3. When a reference is supplied, inspect the entire reel using contact sheets,
    individual full-size frames, and contiguous frame strips at representative
    transitions. Review its sound when an audio-capable review surface is available.

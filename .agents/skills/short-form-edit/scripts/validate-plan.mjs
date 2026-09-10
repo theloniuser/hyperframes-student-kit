@@ -3,7 +3,10 @@ export function validatePlan(plan,transcript,edl,exists=()=>true){
  const errors=[],fail=m=>errors.push(m),fps=plan.fps,tol=1/fps+.005;
  if(!Number.isFinite(fps)||fps<=0)fail('Invalid fps');
  if(!plan.scenes?.length)fail('No scenes');
- const words=transcript.words.filter(w=>w.type!=='spacing');
+ // `hyperframes transcribe` (local whisper.cpp, our ADS default) writes a bare
+ // word array, not the ElevenLabs `{ words: [...] }` envelope — accept both.
+ const transcriptWords=Array.isArray(transcript)?transcript:transcript.words;
+ const words=transcriptWords.filter(w=>w.type!=='spacing');
  const caps=(plan.captions||[]).flatMap(g=>g.words);
  if(caps.length!==words.length)fail(`Caption word count ${caps.length} != retained word count ${words.length}`);
  words.forEach((w,i)=>{

@@ -45,7 +45,10 @@ if (!opts.transcript) die("no transcript given");
 if (!opts.cuts) die("no --cuts file given");
 
 const transcriptPath = resolve(opts.transcript);
-const transcript = JSON.parse(readFileSync(transcriptPath, "utf8"));
+const rawTranscript = JSON.parse(readFileSync(transcriptPath, "utf8"));
+// `hyperframes transcribe` (local whisper.cpp, our ADS default) writes a bare
+// word array, not the ElevenLabs `{ words: [...] }` envelope — accept both.
+const transcript = Array.isArray(rawTranscript) ? { words: rawTranscript } : rawTranscript;
 const cutsDoc = JSON.parse(readFileSync(resolve(opts.cuts), "utf8"));
 const approved = cutsDoc.cuts ?? cutsDoc;
 if (!Array.isArray(approved)) die('cuts must be an array (an empty array is valid)');

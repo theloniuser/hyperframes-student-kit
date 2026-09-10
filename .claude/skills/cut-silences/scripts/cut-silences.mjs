@@ -76,7 +76,10 @@ const transcriptPath = resolve(opts.transcript);
 if (!existsSync(transcriptPath)) die(`transcript not found: ${transcriptPath}`);
 
 // ---- load + normalize transcript ----
-const transcript = JSON.parse(readFileSync(transcriptPath, "utf8"));
+// `hyperframes transcribe` (local whisper.cpp, our ADS default) writes a bare
+// word array, not the ElevenLabs `{ words: [...] }` envelope — accept both.
+const rawTranscript = JSON.parse(readFileSync(transcriptPath, "utf8"));
+const transcript = Array.isArray(rawTranscript) ? { words: rawTranscript } : rawTranscript;
 if (!Array.isArray(transcript.words)) die("transcript has no `words` array");
 
 // Keep only real spoken words with numeric timing. ElevenLabs tags spacing/audio
