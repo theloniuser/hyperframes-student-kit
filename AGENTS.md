@@ -57,11 +57,16 @@ new personal footage. Never print secrets or copy private media into library exa
 
 ## Editing and timing
 
-Before choosing a transcription, asset-generation, or voiceover service, read
-`docs/TOOLS-AND-API-KEYS.md` and check the user's provider choice and local setup.
-ElevenLabs Scribe is Nate's default; honor requests for OpenAI Whisper, local
-Whisper, or another provider. Normalize verified word timestamps for the cutting
-tools. The included transcription script is ElevenLabs-only. Kie.ai is optional
+ADS default (overrides Nate's ElevenLabs default): use **local whisper.cpp**, no
+API key, no upload, no cost. Run `npx hyperframes transcribe <input>` — engine
+defaults to whisper.cpp and it will use the system `whisper-cli` binary already
+installed (confirmed via `hyperframes doctor`). Do not use
+`scripts/transcribe-elevenlabs.mjs` or `npm run transcribe` unless the user
+explicitly asks for ElevenLabs for a specific job. Pick `--model` per the
+decision tree in `.agents/skills/hyperframes/references/transcript-guide.md`
+(`small.en` default; `medium.en` for noisy audio or music). Read
+`docs/TOOLS-AND-API-KEYS.md` only if the user asks for a different provider.
+Normalize verified word timestamps for the cutting tools. Kie.ai is optional
 and needs a configured integration and credits. Reuse existing transcripts and
 assets; make any unapproved uploads or paid calls concrete before asking.
 
